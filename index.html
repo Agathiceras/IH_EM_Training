@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- YouTube embeds need the page address as referrer (otherwise: Error 153) -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Teaching with the lesson in the BO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="app"></div>
+<!-- Texts: ?lang=xx loads content/xx.js + content/cards-xx.js (English is the fallback) -->
+<script>
+  (function(){
+    var m = location.search.match(/[?&]lang=([a-z-]+)/i), l = m ? m[1].toLowerCase() : 'en';
+    document.write('<script src="content/' + l + '.js"><\/script><script src="content/cards-' + l + '.js"><\/script>');
+  })();
+</script>
+<script>
+  if (!window.EM2) document.write('<script src="content/en.js"><\/script>');
+  if (!window.EM2_CARDS) document.write('<script src="content/cards-en.js"><\/script>');
+</script>
+<script src="assets/engine.js"></script>
+</body>
+</html>
